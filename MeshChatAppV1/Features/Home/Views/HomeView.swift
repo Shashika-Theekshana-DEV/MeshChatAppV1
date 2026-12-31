@@ -20,7 +20,7 @@ struct HomeView: View {
                     Label(model.status, systemImage: "antenna.radiowaves.left.and.right")
                     if let notice = model.notice {
                         Text(notice).font(.footnote).foregroundStyle(.orange)
-                            .onTapGesture { model.session.notice = nil }
+                            .onTapGesture { model.dismissNotice() }
                     }
                 }
                 Section("Everyone") {
@@ -43,18 +43,18 @@ struct HomeView: View {
             }
             .navigationTitle("MeshTalk")
             .navigationDestination(for: String.self) { chatID in
-                ChatView(model: ChatViewModel(session: model.session, chatID: chatID))
+                ChatView(model: model.makeChatViewModel(for: chatID))
             }
             .toolbar {
                 NavigationLink {
-                    SettingsView(model: SettingsViewModel(session: model.session), lock: lock)
+                    SettingsView(model: model.makeSettingsViewModel(), lock: lock)
                 } label: {
                     Image(systemName: "gearshape")
                 }
             }
         }
         .fullScreenCover(isPresented: Binding(
-            get: { model.session.callState != .idle }, set: { _ in })) {
+            get: { model.isInCall }, set: { _ in })) {
             CallView(model: call)
         }
     }

@@ -24,6 +24,15 @@ final class ChatViewModel: SessionViewModel {
     var notice: String? { session.notice }
 
     func isMine(_ message: ChatMessage) -> Bool { message.senderID == session.identity.nodeID }
+    func dismissNotice() { session.notice = nil }
+
+    func attachmentURL(for message: ChatMessage) -> URL? {
+        message.fileName.map { AttachmentStore.url(for: $0) }
+    }
+
+    func makeVerifyViewModel() -> VerifyViewModel {
+        VerifyViewModel(session: session, peerID: chatID)
+    }
 
     func send() {
         session.sendText(draft, to: chatID)

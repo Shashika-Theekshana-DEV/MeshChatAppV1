@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_meshtalk-v1._tcp</string>
+        <string>_meshtalk-v1._udp</string>
+    </array>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>MeshTalk finds and talks to nearby iPhones without internet.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>MeshTalk uses Bluetooth to find nearby iPhones.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Used for voice notes and calls.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Used for video calls.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Unlocks your encryption keys.</string>
+</dict>
+</plist>

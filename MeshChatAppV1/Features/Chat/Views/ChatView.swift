@@ -17,8 +17,11 @@ struct ChatView: View {
             ScrollView {
                 LazyVStack(spacing: 8) {
                     ForEach(model.messages) { message in
-                        MessageBubble(message: message, mine: model.isMine(message),
-                                      play: { model.play(message) }, retry: { model.retry(message) })
+                        MessageBubble(message: message,
+                                      attachmentURL: model.attachmentURL(for: message),
+                                      mine: model.isMine(message),
+                                      play: { model.play(message) },
+                                      retry: { model.retry(message) })
                             .id(message.id)
                     }
                 }
@@ -39,7 +42,7 @@ struct ChatView: View {
                 Button { model.startCall(video: true) } label: { Image(systemName: "video") }
                     .disabled(model.peer?.isDirect != true)
                 NavigationLink {
-                    VerifyView(session: model.session, peerID: model.chatID)
+                    VerifyView(model: model.makeVerifyViewModel())
                 } label: {
                     Image(systemName: "checkmark.shield")
                 }
@@ -63,7 +66,7 @@ struct ChatView: View {
         VStack(spacing: 4) {
             if let notice = model.notice {
                 Text(notice).font(.caption).foregroundStyle(.orange)
-                    .onTapGesture { model.session.notice = nil }
+                    .onTapGesture { model.dismissNotice() }
             }
             HStack(spacing: 12) {
                 if !model.isPublic {

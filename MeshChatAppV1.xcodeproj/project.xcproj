@@ -10,9 +10,30 @@
       "Base",
     ],
   },
-  "files": [
-    { "kind": "folder", "path": "MeshChatAppV1", "target-membership": [ "MeshChatAppV1" ] },
+  "packages": [
     {
+      "kind": "local",
+      "path": "MeshCore",
+    },
+  ],
+  "files": [
+    { "kind": "folder", "path": "docs", "target-membership": [ "MeshChatAppV1" ] },
+    { "kind": "folder", "path": "MeshCore" },
+    {
+      "kind": "folder",
+      "path": "MeshChatAppV1",
+      "target-membership": [
+        "MeshChatAppV1",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "MeshChatAppV1",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -31,6 +52,13 @@
         "frameworks",
         "resources",
       ],
+      "package-product-members": [
+        {
+          "package": "MeshCore",
+          "product-name": "MeshCore",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
@@ -39,11 +67,16 @@
         "DEVELOPMENT_TEAM": "248BU5V2U9",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "MeshChatAppV1/Info.plist",
+        "INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription": "We use Bluetooth to connect with nearby devices without internet.",
+        "INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription": "Required for Bluetooth connectivity.",
+        "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "We use local network to discover and chat with nearby offline devices.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "17.6",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -53,7 +86,7 @@
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
-        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "nonisolated",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",

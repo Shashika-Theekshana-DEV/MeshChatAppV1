@@ -5,6 +5,7 @@ import MeshCore
 
 struct MessageBubble: View {
     let message: ChatMessage
+    let attachmentURL: URL?
     let mine: Bool
     let play: () -> Void
     let retry: () -> Void
@@ -35,8 +36,7 @@ struct MessageBubble: View {
     }
 
     @ViewBuilder private var content: some View {
-        if let file = message.fileName {
-            let url = AttachmentStore.url(for: file)
+        if let file = message.fileName, let url = attachmentURL {
             if file.hasSuffix(".jpg"), let image = thumbnail(url) {
                 Image(uiImage: image).resizable().scaledToFit().frame(maxWidth: 220)
             } else if file.hasSuffix(".m4a") {
